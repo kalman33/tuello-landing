@@ -8,36 +8,11 @@ interface Props {
 const { lang } = Astro.props;
 
 const screenshots = [
-  {
-    image: "/tuello-landing/images/Tuello-recorder.jpg",
-    titleKey: 'screenshots.mock.title' as const,
-    descKey: 'screenshots.mock.desc' as const
-  },
-  {
-    image: "/tuello-landing/images/Tuello-search-elements.jpg",
-    titleKey: 'screenshots.search.title' as const,
-    descKey: 'screenshots.search.desc' as const
-  },
-  {
-    image: "/tuello-landing/images/Tuello-json-formater.jpg",
-    titleKey: 'screenshots.json.title' as const,
-    descKey: 'screenshots.json.desc' as const
-  },
-  {
-    image: "/tuello-landing/images/Tuello-settings.jpg",
-    titleKey: 'screenshots.settings.title' as const,
-    descKey: 'screenshots.settings.desc' as const
-  },
-  {
-    image: "/tuello-landing/images/Tuello-tracking.jpg",
-    titleKey: 'screenshots.track.title' as const,
-    descKey: 'screenshots.track.desc' as const
-  },
-  {
-    image: "/tuello-landing/images/Tuello-replay.jpg",
-    titleKey: 'screenshots.spy.title' as const,
-    descKey: 'screenshots.spy.desc' as const
-  }
+  { image: '/tuello-landing/images/tuello-1-mocks.jpg', position: 'right top', titleKey: 'screenshots.mock.title' as const, descKey: 'screenshots.mock.desc' as const, wide: true },
+  { image: '/tuello-landing/images/tuello-2-replay.jpg', position: 'right top', titleKey: 'screenshots.spy.title' as const, descKey: 'screenshots.spy.desc' as const, wide: true },
+  { image: '/tuello-landing/images/tuello-3-report.jpg', position: 'center top', titleKey: 'screenshots.report.title' as const, descKey: 'screenshots.report.desc' as const, wide: false },
+  { image: '/tuello-landing/images/tuello-4-mosaic.jpg', position: 'left top', titleKey: 'screenshots.mosaic.title' as const, descKey: 'screenshots.mosaic.desc' as const, wide: false },
+  { image: '/tuello-landing/images/tuello-5-inspect.jpg', position: 'center top', titleKey: 'screenshots.search.title' as const, descKey: 'screenshots.search.desc' as const, wide: false }
 ];
 ---
 
@@ -52,9 +27,9 @@ const screenshots = [
 
     <div class="screenshots-grid">
       {screenshots.map((item, index) => (
-        <div class="screenshot-card" style={`--delay: ${index * 0.1}s`} data-image={item.image} data-title={t(lang, item.titleKey)}>
+        <div class:list={['screenshot-card', { wide: item.wide }]} style={`--delay: ${index * 0.1}s`} data-image={item.image} data-title={t(lang, item.titleKey)}>
           <div class="screenshot-image">
-            <img src={item.image} alt={t(lang, item.titleKey)} loading="lazy" />
+            <img src={item.image} alt={t(lang, item.titleKey)} loading="lazy" style={`object-position: ${item.position}`} />
             <div class="screenshot-overlay">
               <span class="zoom-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -183,10 +158,20 @@ const screenshots = [
 
   .screenshots-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(6, 1fr);
     gap: 24px;
-    max-width: 900px;
-    margin: 0 auto;
+  }
+
+  .screenshot-card {
+    grid-column: span 2;
+  }
+
+  .screenshot-card.wide {
+    grid-column: span 3;
+  }
+
+  .screenshot-card.wide .screenshot-image img {
+    aspect-ratio: 2.25 / 1;
   }
 
   .screenshot-card {
@@ -226,7 +211,8 @@ const screenshots = [
   .screenshot-image img {
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
     transition: transform 0.5s ease;
   }
 
@@ -274,9 +260,14 @@ const screenshots = [
     font-size: 0.9rem;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     .screenshots-grid {
       grid-template-columns: 1fr;
+    }
+
+    .screenshot-card,
+    .screenshot-card.wide {
+      grid-column: auto;
     }
   }
 </style>

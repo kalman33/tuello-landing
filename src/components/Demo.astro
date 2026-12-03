@@ -65,6 +65,16 @@ const { lang } = Astro.props;
         <span>{t(lang, 'demo.feature.json')}</span>
       </div>
     </div>
+
+    <div class="playground">
+      <div>
+        <h3 class="playground-title">{t(lang, 'demo.playground.title')}</h3>
+        <p class="playground-desc">{t(lang, 'demo.playground.desc')}</p>
+      </div>
+      <a href="https://kalman33.github.io/Tuello/" class="btn btn-secondary" target="_blank" rel="noopener">
+        {t(lang, 'demo.playground.cta')} ↗
+      </a>
+    </div>
   </div>
 </section>
 
@@ -160,7 +170,40 @@ const { lang } = Astro.props;
     color: var(--color-accent);
   }
 
+  .playground {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    max-width: 860px;
+    margin: 56px auto 0;
+    padding: 28px 32px;
+    background: linear-gradient(135deg, rgba(31, 88, 108, 0.2) 0%, rgba(235, 155, 59, 0.08) 100%);
+    border: 1px solid rgba(31, 88, 108, 0.4);
+    border-radius: var(--radius);
+  }
+
+  .playground-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .playground-desc {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .playground .btn {
+    flex: none;
+  }
+
   @media (max-width: 768px) {
+    .playground {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
     .demo-features {
       flex-direction: column;
       align-items: center;
