@@ -17,7 +17,7 @@ const homeUrl = lang === 'en' ? base : `${base}fr/`;
       <img src="/tuello-landing/images/tuello-128x128.png" alt="Tuello" class="logo-icon" />
       <span class="logo-text">Tuello</span>
     </a>
-    <nav class="nav">
+    <nav class="nav" id="main-nav">
       <a href="#features">{t(lang, 'nav.features')}</a>
       <a href="#demo">{t(lang, 'nav.demo')}</a>
       <a href="#screenshots">{t(lang, 'nav.screenshots')}</a>
@@ -37,13 +37,31 @@ const homeUrl = lang === 'en' ? base : `${base}fr/`;
         {t(lang, 'nav.install')}
       </a>
     </div>
-    <button class="mobile-menu-btn" aria-label="Toggle menu">
+    <button class="mobile-menu-btn" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
       <span></span>
       <span></span>
       <span></span>
     </button>
   </div>
 </header>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  const menuBtn = document.querySelector('.mobile-menu-btn');
+
+  const setMenuOpen = (open: boolean) => {
+    nav?.classList.toggle('open', open);
+    menuBtn?.setAttribute('aria-expanded', String(open));
+  };
+
+  menuBtn?.addEventListener('click', () => setMenuOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  nav?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+</script>
 
 <style>
   .header {
@@ -125,6 +143,23 @@ const homeUrl = lang === 'en' ? base : `${base}fr/`;
   @media (max-width: 768px) {
     .nav {
       display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 24px 16px;
+      background: var(--color-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav.open {
+      display: flex;
+    }
+
+    .nav a {
+      padding: 12px 0;
     }
 
     .header-actions .btn {
@@ -133,6 +168,18 @@ const homeUrl = lang === 'en' ? base : `${base}fr/`;
 
     .mobile-menu-btn {
       display: flex;
+    }
+
+    .mobile-menu-btn[aria-expanded='true'] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .mobile-menu-btn[aria-expanded='true'] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-btn[aria-expanded='true'] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
     }
   }
 </style>

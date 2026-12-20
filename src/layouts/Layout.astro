@@ -9,7 +9,9 @@ interface Props {
 
 const { title, description, lang } = Astro.props;
 const metaDescription = description || t(lang, 'meta.description');
-const ogImage = new URL(`/tuello-landing/images/og-image-${lang}.png`, Astro.site).href;
+// Open Graph et hreflang exigent des URL absolues
+const pageUrl = (path: string) => new URL(`/tuello-landing/${path}`, Astro.site).href;
+const ogImage = pageUrl(`images/og-image-${lang}.png`);
 ---
 
 <!doctype html>
@@ -41,8 +43,8 @@ const ogImage = new URL(`/tuello-landing/images/og-image-${lang}.png`, Astro.sit
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- Alternate languages -->
-    <link rel="alternate" hreflang="en" href="/" />
-    <link rel="alternate" hreflang="fr" href="/fr/" />
+    <link rel="alternate" hreflang="en" href={pageUrl('')} />
+    <link rel="alternate" hreflang="fr" href={pageUrl('fr/')} />
 
     <title>{title}</title>
   </head>
