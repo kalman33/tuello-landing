@@ -1,11 +1,17 @@
 ---
-import { t } from '../i18n/translations';
+import { languages, t } from '../i18n/translations';
 
 interface Props {
   lang: 'en' | 'fr';
 }
 
 const { lang } = Astro.props;
+
+const videos = {
+  en: 'qb1dFSRJgE8',
+  fr: 'AnNMrdBX3_w'
+};
+const videoLangs = ['en', 'fr'] as const;
 ---
 
 <section id="demo" class="section demo">
@@ -28,42 +34,40 @@ const { lang } = Astro.props;
           <span class="window-title">Tuello Demo</span>
         </div>
         <div class="window-content">
-          <img
-            src="/tuello-landing/images/Tuello.gif"
-            alt="Tuello Chrome Extension Demo - HTTP Mocking, User Recording, Element Search"
-            loading="lazy"
-          />
+          <!-- Le lecteur YouTube n'est chargé qu'au clic ; sans JavaScript, le lien ouvre YouTube -->
+          <a
+            class="video-link"
+            href={`https://youtu.be/${videos[lang]}`}
+            target="_blank"
+            rel="noopener"
+            data-video-id={videos[lang]}
+            data-video-title={t(lang, 'demo.video.title')}
+          >
+            <img
+              src={`/tuello-landing/images/${lang}/video-poster.webp`}
+              alt=""
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+            <span class="video-play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              {t(lang, 'demo.video.play')}
+            </span>
+          </a>
         </div>
       </div>
-    </div>
 
-    <div class="demo-features">
-      <div class="demo-feature">
-        <div class="demo-feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-          </svg>
-        </div>
-        <span>{t(lang, 'demo.feature.http')}</span>
-      </div>
-      <div class="demo-feature">
-        <div class="demo-feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"/>
-            <path d="m21 21-4.3-4.3"/>
-          </svg>
-        </div>
-        <span>{t(lang, 'demo.feature.search')}</span>
-      </div>
-      <div class="demo-feature">
-        <div class="demo-feature-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-          </svg>
-        </div>
-        <span>{t(lang, 'demo.feature.json')}</span>
-      </div>
+      <p class="video-links">
+        {t(lang, 'demo.video.links')}
+        {videoLangs.map((videoLang) => (
+          <a href={`https://youtu.be/${videos[videoLang]}`} hreflang={videoLang} target="_blank" rel="noopener">
+            {languages[videoLang]}
+          </a>
+        ))}
+      </p>
     </div>
 
     <div class="playground">
@@ -78,14 +82,33 @@ const { lang } = Astro.props;
   </div>
 </section>
 
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('.video-link');
+
+  link?.addEventListener('click', (event) => {
+    // Ctrl/Cmd/Maj + clic : on laisse le navigateur ouvrir YouTube
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.videoId}?autoplay=1&rel=0`;
+    player.title = link.dataset.videoTitle ?? '';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allowFullscreen = true;
+    link.replaceWith(player);
+    player.focus();
+  });
+</script>
+
 <style>
   .demo {
     background: var(--color-bg);
   }
 
   .demo-container {
-    max-width: 500px;
-    margin: 0 auto 40px;
+    max-width: 900px;
+    margin: 0 auto;
   }
 
   .demo-window {
@@ -136,38 +159,74 @@ const { lang } = Astro.props;
 
   .window-content {
     background: #0d0d14;
+    aspect-ratio: 16 / 9;
   }
 
-  .window-content img {
+  .video-link {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+
+  .video-link img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
   }
 
-  .demo-features {
+  /* L'iframe est créée en JavaScript : elle ne porte pas l'attribut de portée d'Astro */
+  .window-content :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-play {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    background: white;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+  }
+
+  .video-link:hover .video-play {
+    transform: translateX(-50%) scale(1.05);
+  }
+
+  .video-link:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -3px;
+  }
+
+  .video-links {
     display: flex;
     justify-content: center;
-    gap: 40px;
     flex-wrap: wrap;
-  }
-
-  .demo-feature {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    gap: 6px 16px;
+    margin-top: 20px;
     color: var(--color-text-muted);
     font-size: 0.95rem;
   }
 
-  .demo-feature-icon {
-    width: 40px;
-    height: 40px;
-    background: rgba(31, 88, 108, 0.15);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .video-links a {
     color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .video-links a:hover {
+    text-decoration: underline;
   }
 
   .playground {
@@ -204,10 +263,10 @@ const { lang } = Astro.props;
       align-items: flex-start;
     }
 
-    .demo-features {
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
+    .video-play {
+      bottom: 5%;
+      padding: 8px 16px;
+      font-size: 0.85rem;
     }
   }
 </style>
