@@ -78,6 +78,8 @@ export const translations = {
     'screenshots.mosaic.desc': 'Open the right environment in one click or from the keyboard',
     'screenshots.search.title': 'Element Search',
     'screenshots.search.desc': 'Check how many elements match a selector, right on the page',
+    'screenshots.json.title': 'JSON Formatter',
+    'screenshots.json.desc': 'Jump from one error to the next in full screen, then repair them all in one click',
 
     // CTA
     'cta.title.1': 'Ready to Boost Your',
@@ -171,6 +173,8 @@ export const translations = {
     'screenshots.mosaic.desc': 'Ouvrez le bon environnement en un clic ou au clavier',
     'screenshots.search.title': 'Recherche d\'éléments',
     'screenshots.search.desc': 'Vérifiez combien d\'éléments correspondent à un sélecteur, sur la page',
+    'screenshots.json.title': 'Formateur JSON',
+    'screenshots.json.desc': 'Passez d\'une erreur à l\'autre en plein écran, puis réparez tout en un clic',
 
     // CTA
     'cta.title.1': 'Prêt à booster votre',

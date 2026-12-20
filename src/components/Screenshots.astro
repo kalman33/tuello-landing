@@ -7,7 +7,7 @@ interface Props {
 
 const { lang } = Astro.props;
 
-// Visuels de la fiche Chrome Web Store, un jeu par langue
+// Visuels de la fiche Chrome Web Store, plus le formateur JSON (même gabarit), un jeu par langue
 const screenshots = [
   {
     image: `/tuello-landing/images/${lang}/store-mocks.webp`,
@@ -33,6 +33,11 @@ const screenshots = [
     image: `/tuello-landing/images/${lang}/store-search.webp`,
     titleKey: 'screenshots.search.title' as const,
     descKey: 'screenshots.search.desc' as const
+  },
+  {
+    image: `/tuello-landing/images/${lang}/json-fullscreen.webp`,
+    titleKey: 'screenshots.json.title' as const,
+    descKey: 'screenshots.json.desc' as const
   }
 ];
 ---
@@ -206,11 +211,6 @@ const screenshots = [
       opacity: 1;
       transform: translateY(0);
     }
-  }
-
-  /* 5 visuels : le premier occupe toute la largeur */
-  .screenshot-card:first-child {
-    grid-column: 1 / -1;
   }
 
   .screenshot-card:hover {
